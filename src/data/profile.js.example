@@ -1,0 +1,145 @@
+// =====================================================================
+//  DỮ LIỆU CÁ NHÂN — dùng chung cho cả Trang chủ 3D và Portfolio.
+//  Muốn sửa nội dung web, chỉ cần sửa file này rồi chạy lại deploy.
+// =====================================================================
+
+export const profile = {
+  name: 'Alex Nguyen',
+  firstName: 'Alex',
+  role: 'Software Engineering Student',
+  headline: 'C# / .NET Developer',
+  roles: [
+    'C# / .NET Developer',
+    'Software Engineering Student',
+    'Backend & Database Enthusiast',
+    'Scholarship Recipient',
+  ],
+  location: 'District 1, Ho Chi Minh City',
+  city: 'Ho Chi Minh City, Vietnam',
+  email: 'alex.nguyen.dev@example.com',
+  emails: ['contact@example.com', 'alex.nguyen.dev@example.com'],
+  phone: '0900 000 000',
+  phoneHref: 'tel:0900000000',
+  status: 'Available for work',
+
+  avatar: 'imgs/avt.png',
+  cv: 'https://example.com/cv',
+
+  sites: {
+    home: 'https://example.com',
+    portfolio: 'https://portfolio.example.com',
+    lego: 'https://shop.example.com/store_app',
+  },
+
+  socials: [
+    { name: 'GitHub', icon: 'fab fa-github', url: 'https://github.com/example-dev', handle: 'example-dev' },
+    { name: 'Facebook', icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/example.dev', handle: 'example.dev' },
+    { name: 'Instagram', icon: 'fab fa-instagram', url: 'https://www.instagram.com/example.dev/', handle: '@example.dev' },
+    { name: 'YouTube', icon: 'fab fa-youtube', url: 'https://www.youtube.com/@example-dev', handle: '@example-dev' },
+  ],
+
+  intro:
+    'I am a Software Engineering student with C# as my main language. I build backend applications with .NET, Entity Framework Core and PostgreSQL — and I have earned academic scholarships along the way.',
+
+  summary: [
+    'Software Engineering student expected to graduate in 2027, with C# as my primary language. Academic scholarship recipient with a cumulative GPA of 3.20 / 4.0.',
+    'I build backend applications with .NET and Entity Framework Core (dotnet ef) on SQL / PostgreSQL databases, secured with JWT authentication. I gained hands-on experience developing and maintaining software during my internship, and I value discipline, clean code and effective teamwork.',
+  ],
+
+  // Hiển thị ở ô thông tin nhanh (cả trang chủ và portfolio)
+  facts: [
+    { label: 'Main language', value: 'C# / .NET' },
+    { label: 'GPA', value: '3.20 / 4.0' },
+    { label: 'Scholarships', value: '2 semesters' },
+    { label: 'Experience', value: 'Intern @ Acme Tech' },
+  ],
+
+  values: ['Discipline', 'Clean code', 'Teamwork', 'Problem-solving'],
+
+  // Mỗi nhóm 1 loại, thứ tự = mức độ quan trọng.
+  // primary: nhóm được làm nổi bật · highlight: kỹ năng chính (ô to nhất)
+  skills: [
+    {
+      group: 'Languages',
+      icon: 'fas fa-code',
+      primary: true,
+      highlight: 'C#',
+      items: ['C#', 'SQL', 'Python', 'JavaScript', 'PHP', 'Java'],
+    },
+    {
+      group: 'Backend & .NET',
+      icon: 'fas fa-server',
+      items: ['.NET', 'Entity Framework Core', 'JWT Authentication', 'Node.js / Express'],
+    },
+    { group: 'Databases', icon: 'fas fa-database', items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
+    { group: 'Frontend', icon: 'fas fa-display', items: ['React.js', 'HTML / CSS'] },
+    { group: 'Tools & Cloud', icon: 'fas fa-screwdriver-wrench', items: ['Git / GitHub', 'Postman', 'AWS', 'Figma', 'Photoshop'] },
+  ],
+
+  experience: [
+    {
+      company: 'Acme Tech',
+      title: 'Software Engineering Intern',
+      period: 'Jun 2026 — Aug 2026',
+      points: [
+        'Participated in the development and maintenance of company software projects.',
+        'Troubleshot and resolved technical issues reported on internal systems.',
+        'Supported system deployments for company products.',
+      ],
+    },
+  ],
+
+  education: [
+    {
+      school: 'Sample University',
+      degree: 'Bachelor of Software Engineering',
+      period: '2023 — 2027',
+      points: [
+        'Cumulative GPA: 3.20 / 4.0',
+        'Academic scholarship — Semester 1, Year 2',
+        'Academic scholarship — Semester 2, Year 4',
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      name: 'MealShare Platform',
+      type: 'Food Rescue & Marketplace Platform',
+      stack: ['Java 17', 'Spring Boot 3.3', 'React 18', 'MySQL', 'PostgreSQL', 'RabbitMQ', 'Docker Compose'],
+      team: 4,
+      role: 'Full-stack Developer',
+      image: 'imgs/project-sample-1.jpg',
+      summary:
+        'A platform that connects customers with local stores to reserve quality surplus food at the end of the day, helping reduce food waste and make meals more affordable.',
+      points: [
+        'Built with a React frontend and Spring Boot microservices for identity, stores, catalog and inventory, orders, and payments.',
+        'Uses MySQL and PostgreSQL databases, RabbitMQ messaging, and Flyway database migrations.',
+        'Includes a live demo and a Docker Compose setup for local development.',
+      ],
+      links: [
+        { label: 'Live Demo', icon: 'fas fa-globe', url: 'https://demo-app.example.com' },
+        { label: 'Source Code', icon: 'fab fa-github', url: 'https://github.com/example-dev/mealshare-platform' },
+      ],
+    },
+    {
+      name: 'Brick Shop Web',
+      type: 'E-commerce Web Application',
+      stack: ['PHP', 'MySQL', 'AWS'],
+      team: 4,
+      role: 'Team Leader',
+      image: 'imgs/project-sample-2.jpg',
+      summary:
+        'A fully functional e-commerce platform built from scratch, with a structured MySQL database for product and user management, deployed on cloud infrastructure.',
+      points: [
+        'Led a team of 4 from planning to deployment.',
+        'Designed the MySQL schema for products, users and orders.',
+        'Deployed and operated the application on cloud servers behind a reverse proxy.',
+      ],
+      links: [
+        { label: 'Live Demo', icon: 'fas fa-globe', url: 'https://shop.example.com/store_app' },
+        { label: 'Source Code', icon: 'fab fa-github', url: 'https://github.com/example-dev/brick-shop-web' },
+      ],
+    },
+  ],
+}
