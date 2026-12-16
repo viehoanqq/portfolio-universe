@@ -521,6 +521,19 @@ img {
   margin-right: 4px;
 }
 
+.pf-project__architecture {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--pf-accent);
+  background: var(--pf-accent-soft);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .pf-links {
   display: flex;
   flex-wrap: wrap;

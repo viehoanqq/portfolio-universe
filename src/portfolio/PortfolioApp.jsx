@@ -235,6 +235,11 @@ export default function PortfolioApp() {
                       <i className="fas fa-users" /> <strong>Team:</strong> {p.team}
                     </span>
                   </p>
+                  {p.architecture && (
+                    <p className="pf-project__architecture">
+                      <i className="fas fa-network-wired" /> {p.architecture}
+                    </p>
+                  )}
                   <p className="pf-text">{p.summary}</p>
                   <ul className="pf-list">
                     {p.points.map((x) => (
