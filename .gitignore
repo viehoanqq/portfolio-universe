@@ -1,11 +1,11 @@
 # Logs
 # Personal data & deploy scripts
-src/data/profile.js
 deploy/
 .deploy/
 *.pdf
 legacy/
 *.pdf
+!public/imgs/Lê Văn Dũng.pdf
 logs
 *.log
 npm-debug.log*

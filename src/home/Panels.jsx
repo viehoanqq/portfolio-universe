@@ -9,7 +9,13 @@ function About() {
     <>
       <div className="about-top">
         <TiltCard className="holo-card" max={18}>
-          <img src={profile.avatar} alt={profile.name} />
+          {profile.avatar ? (
+            <img src={profile.avatar} alt={profile.name} />
+          ) : (
+            <div className="holo-card__initials" aria-hidden="true">
+              {profile.initials}
+            </div>
+          )}
           <div className="holo-card__meta">
             <strong>{profile.name}</strong>
             <span>{profile.role}</span>
@@ -70,7 +76,7 @@ function Skills() {
 function Journey() {
   const items = [
     ...profile.experience.map((e) => ({
-      kind: 'Experience',
+      kind: 'Kinh nghiệm',
       icon: 'fas fa-briefcase',
       title: e.title,
       org: e.company,
@@ -78,7 +84,7 @@ function Journey() {
       points: e.points,
     })),
     ...profile.education.map((e) => ({
-      kind: 'Education',
+      kind: 'Học vấn',
       icon: 'fas fa-graduation-cap',
       title: e.degree,
       org: e.school,
@@ -126,7 +132,7 @@ function Projects() {
             <h4>{p.name}</h4>
             <p>{p.summary}</p>
             <p className="project-card__role">
-              <i className="fas fa-user-astronaut" /> {p.role} · Team of {p.team}
+              <i className="fas fa-user-astronaut" /> {p.role} · {p.period}
             </p>
             <div className="chips">
               {p.stack.map((s) => (
@@ -149,36 +155,6 @@ function Projects() {
   )
 }
 
-function Portfolio() {
-  return (
-    <>
-      <TiltCard className="cta-card reveal" max={10}>
-        <i className="fas fa-id-card-clip cta-card__icon" />
-        <h4>Looking for the formal version?</h4>
-        <p>
-          A clean, recruiter-ready portfolio with my experience, projects and education — plus my CV as a PDF.
-        </p>
-        <div className="btn-row">
-          <a className="btn btn--primary" href={profile.sites.portfolio} {...ext} data-magnetic>
-            <i className="fas fa-arrow-up-right-from-square" /> Open portfolio
-          </a>
-          <a className="btn btn--ghost" href={profile.cv} {...ext} data-magnetic>
-            <i className="fas fa-file-pdf" /> View CV
-          </a>
-        </div>
-      </TiltCard>
-      <div className="mini-links reveal" style={{ '--d': 2 }}>
-        <a href={profile.sites.lego} {...ext}>
-          <i className="fas fa-cubes" /> Lego World Store <small>legoshop.hoangnv.id.vn</small>
-        </a>
-        <a href={profile.socials[0].url} {...ext}>
-          <i className="fab fa-github" /> GitHub <small>github.com/viehoanqq</small>
-        </a>
-      </div>
-    </>
-  )
-}
-
 function EmailCopy({ email, delay }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
@@ -193,7 +169,7 @@ function EmailCopy({ email, delay }) {
   return (
     <button className="email-big reveal" style={{ '--d': delay }} onClick={copy} data-magnetic>
       <span>{email}</span>
-      <small>{copied ? 'Copied to clipboard ✓' : 'Click to copy'}</small>
+      <small>{copied ? 'Đã sao chép ✓' : 'Nhấn để sao chép'}</small>
     </button>
   )
 }
@@ -202,14 +178,14 @@ function Contact() {
   return (
     <>
       <p className="lead reveal">
-        Have a project, an internship or a role in mind? My inbox is always open.
+        Bạn có ý tưởng nội dung, cơ hội hợp tác hoặc vị trí phù hợp? Hãy liên hệ với mình nhé.
       </p>
       {profile.emails.map((e, i) => (
         <EmailCopy email={e} delay={i + 1} key={e} />
       ))}
       <div className="btn-row reveal" style={{ '--d': 3 }}>
         <a className="btn btn--primary" href={`mailto:${profile.emails[0]}`} data-magnetic>
-          <i className="fas fa-paper-plane" /> Send email
+          <i className="fas fa-paper-plane" /> Gửi email
         </a>
         <a className="btn btn--ghost" href={profile.phoneHref} data-magnetic>
           <i className="fas fa-phone" /> {profile.phone}
@@ -227,7 +203,7 @@ function Contact() {
   )
 }
 
-const SECTIONS = { about: About, skills: Skills, journey: Journey, projects: Projects, portfolio: Portfolio, contact: Contact }
+const SECTIONS = { about: About, skills: Skills, journey: Journey, projects: Projects, contact: Contact }
 
 export default function Panel({ planet, open, onClose, onPrev, onNext, prevTitle, nextTitle }) {
   const Body = SECTIONS[planet.id]
@@ -241,7 +217,7 @@ export default function Panel({ planet, open, onClose, onPrev, onNext, prevTitle
           <h2>{planet.title}</h2>
           <p>{planet.tagline}</p>
         </div>
-        <button className="icon-btn" onClick={onClose} aria-label="Close panel" data-magnetic>
+        <button className="icon-btn" onClick={onClose} aria-label="Đóng mục" data-magnetic>
           <i className="fas fa-xmark" />
         </button>
       </header>

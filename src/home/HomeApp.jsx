@@ -151,11 +151,17 @@ function Hero({ visible, onStart }) {
     <section className={`hero${visible ? ' is-visible' : ''}`} aria-hidden={!visible} inert={!visible}>
       <div className="hero__stage" ref={ref}>
         <p className="hero__greet depth-1">
-          <img src={profile.avatar} alt="" className="hero__avatar" />
-          Hello, welcome to my universe
+          {profile.avatar ? (
+            <img src={profile.avatar} alt="" className="hero__avatar" />
+          ) : (
+            <span className="hero__avatar hero__avatar--initials" aria-hidden="true">
+              {profile.initials}
+            </span>
+          )}
+          Xin chào, chào mừng đến thế giới của tôi
         </p>
         <h1 className="hero__title depth-3">
-          <span className="hero__iam">I am</span>
+          <span className="hero__iam">Tôi là</span>
           <SplitName text={profile.name} />
         </h1>
         <p className="hero__role depth-2">
@@ -164,10 +170,10 @@ function Hero({ visible, onStart }) {
         <p className="hero__desc depth-1">{profile.intro}</p>
         <div className="hero__actions depth-2">
           <button className="btn btn--primary btn--lg" onClick={onStart} data-magnetic>
-            <i className="fas fa-rocket" /> Explore my universe
+            <i className="fas fa-rocket" /> Khám phá hành trình
           </button>
-          <a className="btn btn--ghost btn--lg" href={profile.sites.portfolio} {...ext} data-magnetic>
-            <i className="fas fa-id-badge" /> Portfolio
+          <a className="btn btn--ghost btn--lg" href={profile.cv} {...ext} data-magnetic>
+            <i className="fas fa-file-pdf" /> Xem CV
           </a>
         </div>
         <div className="hero__socials depth-1">
@@ -193,7 +199,7 @@ function FocusTitle({ planet, visible, onOpen }) {
         </h2>
         <p className="focus__tag">{planet.tagline}</p>
         <button className="btn btn--accent" onClick={onOpen} data-magnetic>
-          Land on this planet <i className="fas fa-arrow-right" />
+          Khám phá mục này <i className="fas fa-arrow-right" />
         </button>
       </div>
     </section>
@@ -206,12 +212,12 @@ function Hint({ mode }) {
     <div className={`hint${mode !== 'open' ? ' is-visible' : ''}`} key={mode}>
       {mode === 'home' ? (
         <>
-          <span className="mouse" /> Scroll, swipe or click a planet
+          <span className="mouse" /> Cuộn, vuốt hoặc chọn một hành tinh
         </>
       ) : (
         <>
           <kbd>←</kbd>
-          <kbd>→</kbd> travel · <kbd>Enter</kbd> land · <kbd>Esc</kbd> back
+          <kbd>→</kbd> di chuyển · <kbd>Enter</kbd> mở · <kbd>Esc</kbd> quay lại
         </>
       )}
     </div>
@@ -232,9 +238,9 @@ function Loader({ done }) {
         <span />
       </div>
       <p>
-        Hoang<b>NV.</b>
+        <b>{profile.initials}</b>
       </p>
-      <small>Initializing universe…</small>
+      <small>Đang chuẩn bị hành trình…</small>
     </div>
   )
 }
@@ -296,7 +302,7 @@ export default function HomeApp() {
     return () => clearTimeout(t)
   }, [])
 
-  // Deep link: hoangnv.id.vn/#projects mở thẳng hành tinh Projects
+  // Deep link: /#projects mở thẳng mục dự án
   useEffect(() => {
     const hash = open ? `#${planet.id}` : started ? '#explore' : ''
     if (window.location.hash !== hash) {
@@ -371,7 +377,7 @@ export default function HomeApp() {
   }, [travel])
 
   useEffect(() => {
-    document.title = open ? `${planet.title} · ${profile.name}` : `${profile.name} · Home`
+    document.title = open ? `${planet.title} · ${profile.name}` : `${profile.name} · Trang chủ`
   }, [open, planet])
 
   const prev = PLANETS[mod(index - 1, N)]
@@ -407,19 +413,13 @@ export default function HomeApp() {
       </div>
 
       <header className="topbar">
-        <button className="logo" onClick={goHome} data-hover aria-label="Back to home">
-          Hoang<span>NV.</span>
+        <button className="logo" onClick={goHome} data-hover aria-label="Về trang chủ">
+          {profile.initials}<span>.</span>
         </button>
         <nav className="topbar__nav">
           <MusicSatellite />
-          <a href={profile.sites.portfolio} {...ext}>
-            Portfolio
-          </a>
-          <a href={profile.sites.lego} {...ext}>
-            Lego Store
-          </a>
           <a href={profile.cv} {...ext} className="pill" data-magnetic>
-            <i className="fas fa-file-arrow-down" /> CV
+            <i className="fas fa-file-arrow-down" /> Xem CV
           </a>
         </nav>
       </header>
@@ -438,7 +438,7 @@ export default function HomeApp() {
         nextTitle={next.title}
       />
 
-      <nav className="dock" aria-label="Sections">
+      <nav className="dock" aria-label="Các mục nội dung">
         {PLANETS.map((p, i) => (
           <button
             key={p.id}

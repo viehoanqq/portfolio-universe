@@ -1,49 +1,27 @@
-# 🌌 hoangnv.id.vn — 3D Universe & Developer Portfolio
+# Lê Văn Dũng — Content Marketing
 
 <div align="center">
 
-**A unified React + Vite project that builds two distinct websites: an interactive 3D Solar System homepage and a recruiter-friendly developer portfolio.**
-
-[![Live Demo](https://img.shields.io/badge/Live_Demo-hoangnv.id.vn-FFB800?style=for-the-badge&logo=vercel&logoColor=black)](https://hoangnv.id.vn)
-[![Portfolio](https://img.shields.io/badge/Portfolio-portfolio.hoangnv.id.vn-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://portfolio.hoangnv.id.vn)
-
-![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-3D_Scene-000000?style=flat-square&logo=threedotjs&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-Reverse_Proxy-009639?style=flat-square&logo=nginx&logoColor=white)
+**A Vietnamese personal homepage featuring an interactive 3D universe, content-marketing experience, and TikTok/YouTube case studies.**
 
 </div>
 
 ---
 
-## Live demos
+## Vercel deployment
 
-- **3D Solar System homepage:** [hoangnv.id.vn](https://hoangnv.id.vn)
-- **Portfolio and CV:** [portfolio.hoangnv.id.vn](https://portfolio.hoangnv.id.vn)
-
-## Multi-page build architecture
-
-Both websites share a centralized content source and are compiled into separate production entry points:
-
-| Website | Description | Source | Build output | Nginx root |
-| --- | --- | --- | --- | --- |
-| [hoangnv.id.vn](https://hoangnv.id.vn) | Interactive 3D Solar System homepage | `src/home` | `dist/home` | `html/` |
-| [portfolio.hoangnv.id.vn](https://portfolio.hoangnv.id.vn) | Recruiter-friendly portfolio and CV | `src/portfolio` | `dist/portfolio` | `html/portfolio/` |
-
-### Centralized profile data
-
-Personal details, skills, experience, and projects are managed in `src/data/profile.js`. Updating this file keeps the content on both websites in sync.
+This branch deploys only the 3D homepage. Vercel reads `vercel.json`, runs `npm run build:home`, and publishes `dist/home`. The PDF linked from the CV buttons is stored at `public/imgs/Lê Văn Dũng.pdf` and included in the repository for deployment.
 
 ## Project structure
 
 ```text
 ├── apps/
-│   ├── home/                   # Entry HTML and main.jsx for the 3D homepage
-│   └── portfolio/              # Entry HTML and main.jsx for the portfolio
-├── public/                     # Static assets, such as favicons and project thumbnails
+│   ├── home/                   # Entry HTML and main.jsx for the homepage
+│   └── portfolio/              # Retained source, not deployed from this branch
+├── public/                     # Favicon and the CV PDF
 ├── src/
 │   ├── data/
-│   │   └── profile.js.example  # Sample personal profile
+│   │   └── profile.js          # Profile, experience, skills, and content projects
 │   ├── home/                   # 3D scene, planets, audio, and visual effects
 │   ├── portfolio/              # Portfolio components and styles
 │   └── shared/                 # Shared UI components, such as TiltCard
@@ -65,21 +43,7 @@ cd portfolio-universe
 npm install
 ```
 
-### 2. Set up profile data
-
-Copy the sample profile before starting the development server:
-
-```bash
-cp src/data/profile.js.example src/data/profile.js
-```
-
-On Windows PowerShell:
-
-```powershell
-Copy-Item src/data/profile.js.example src/data/profile.js
-```
-
-### 3. Start the development servers
+### 2. Start the development server
 
 Run the 3D homepage at [http://localhost:5173](http://localhost:5173):
 
@@ -87,16 +51,12 @@ Run the 3D homepage at [http://localhost:5173](http://localhost:5173):
 npm run dev
 ```
 
-Run the portfolio at [http://localhost:5174](http://localhost:5174):
+### 3. Build for production
+
+Build the homepage:
 
 ```bash
-npm run dev:portfolio
+npm run build:home
 ```
 
-### 4. Build for production
-
-Build both websites:
-
-```bash
-npm run build
-```
+Vercel uses this same command and output directory automatically from `vercel.json`.

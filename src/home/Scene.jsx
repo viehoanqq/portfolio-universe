@@ -397,7 +397,7 @@ export default function Scene({ planets, focus, mode, hovered, setHovered, onSel
   }
 
   useEffect(() => {
-    if (hovered !== null) setCursorLabel(mode === 'open' && mod(focus, planets.length) === hovered ? null : 'OPEN')
+    if (hovered !== null) setCursorLabel(mode === 'open' && mod(focus, planets.length) === hovered ? null : 'MỞ')
     else setCursorLabel(null)
   }, [hovered, mode, focus, planets.length, setCursorLabel])
 
